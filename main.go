@@ -231,6 +231,20 @@ func (resp *ResponseWriter) WriteHeader(statusCode int) {
 
 ////////////////////
 
+// quietPaths are polled by the dashboard every few seconds. Logging every
+// successful GET floods the journal (and writes to the SD card) without
+// telling anyone anything; failed requests are still logged.
+var quietPaths = map[string]bool{
+	"/apps/waziup.wazigate-system/internet": true,
+	"/sys/uptime":                           true,
+}
+
+func isQuietRequest(req *http.Request, status int) bool {
+	return req.Method == http.MethodGet &&
+		status >= 200 && status < 300 &&
+		quietPaths[req.URL.Path]
+}
+
 func Serve(_resp http.ResponseWriter, _req *http.Request) int {
 	var err error
 
@@ -314,13 +328,15 @@ func Serve(_resp http.ResponseWriter, _req *http.Request) int {
 
 	req.Context()
 
-	log.Printf("[%s] %s %d %s %q s:%d\n",
-		req.Header.Get("X-Tag"),
-		req.RemoteAddr,
-		resp.status,
-		req.Method,
-		req.RequestURI,
-		size)
+	if !isQuietRequest(req, resp.status) {
+		log.Printf("[%s] %s %d %s %q s:%d\n",
+			req.Header.Get("X-Tag"),
+			req.RemoteAddr,
+			resp.status,
+			req.Method,
+			req.RequestURI,
+			size)
+	}
 
 	if req.Method == MethodPublish || req.Method == http.MethodPut || req.Method == http.MethodPost {
 		if resp.status >= 200 && resp.status < 300 {

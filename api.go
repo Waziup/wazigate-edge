@@ -96,6 +96,15 @@ func init() {
 
 	router.POST("/devices/:device_id/actuators/:actuator_id/value", api.IsAuthorized(api.PostDeviceActuatorValue, true))
 	router.POST("/devices/:device_id/actuators/:actuator_id/values", api.IsAuthorized(api.PostDeviceActuatorValues, true))
+	
+	// Event Endpoints
+
+	router.GET("/devices/:device_id/events", api.IsAuthorized(api.GetDeviceEvents, true))
+	router.GET("/devices/:device_id/events/:event_id", api.IsAuthorized(api.GetDeviceEvent, true))
+
+	router.POST("/devices/:device_id/events", api.IsAuthorized(api.PostDeviceEvent, true))
+	router.DELETE("/devices/:device_id/events/:event_id", api.IsAuthorized(api.DeleteDeviceEvent, true))
+	router.POST("/devices/:device_id/events/:event_id/meta", api.IsAuthorized(api.PostDeviceEventMeta, true))
 
 	// Shortcut Endpoints (equals device_id = current device ID, true))
 
@@ -130,6 +139,12 @@ func init() {
 
 	router.POST("/actuators/:actuator_id/value", api.IsAuthorized(api.PostSensorValue, true))
 	router.POST("/actuators/:actuator_id/values", api.IsAuthorized(api.PostSensorValues, true))
+
+	router.GET("/events", api.IsAuthorized(api.GetEvents, true))
+	router.POST("/events", api.IsAuthorized(api.PostEvent, true))
+	router.GET("/events/:event_id", api.IsAuthorized(api.GetEvent, true))
+	router.DELETE("/events/:event_id", api.IsAuthorized(api.DeleteEvent, true))
+	router.POST("/events/:event_id/meta", api.IsAuthorized(api.PostEventMeta, true))
 
 	// Messages
 

@@ -21,6 +21,9 @@ var dbDevices *mgo.Collection
 // dbCodecs is the database holding codecs & scripts
 var dbCodecs *mgo.Collection
 
+// dbEvents is the database holding device events.
+var dbEvents *mgo.Collection
+
 // dbMessages is the database holding wazigate messages
 var dbMessages *mgo.Collection
 
@@ -48,6 +51,7 @@ func ConnectWithInfo(info *mgo.DialInfo) error {
 		dbSensorValues = db.DB("waziup").C("sensor_values")
 		dbActuatorValues = db.DB("waziup").C("actuator_values")
 		dbDevices = db.DB("waziup").C("devices")
+		dbEvents = db.DB("waziup").C("events")
 		dbMessages = db.DB("waziup").C("messages")
 		dbCodecs = db.DB("waziup").C("codecs")
 		dbUsers = db.DB("waziup").C("users")

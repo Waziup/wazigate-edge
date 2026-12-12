@@ -45,6 +45,7 @@ func isUnsupervised(path string) bool {
 	return path != "device" && !strings.HasPrefix(path, "device/") &&
 		path != "sensors" && !strings.HasPrefix(path, "sensors/") &&
 		path != "actuators" && !strings.HasPrefix(path, "actuators/") &&
+		path != "events" && !strings.HasPrefix(path, "events/") &&
 		path != "devices" && !strings.HasPrefix(path, "devices/") &&
 		path != "clouds" && !strings.HasPrefix(path, "clouds/") &&
 		path != "sys" && !strings.HasPrefix(path, "sys/") &&

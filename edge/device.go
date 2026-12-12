@@ -81,7 +81,7 @@ func (device *Device) MarshalJSON() ([]byte, error) {
 						var jsonSelect []string
 						for _, field := range device.jsonSelect {
 							if strings.HasPrefix(field, "actuators.") {
-								jsonSelect = append(jsonSelect, field[8:])
+								jsonSelect = append(jsonSelect, field[10:])
 							}
 						}
 						actuators := f.Interface().([]*Actuator)
@@ -642,6 +642,7 @@ func DeleteDevice(deviceID string) (*Device, int, int, error) {
 	err = dbDevices.RemoveId(deviceID)
 	infoS, _ := dbSensorValues.RemoveAll(bson.M{"deviceId": deviceID})
 	infoA, _ := dbActuatorValues.RemoveAll(bson.M{"deviceId": deviceID})
+	_, _ = dbEvents.RemoveAll(bson.M{"deviceId": deviceID})
 	numS := infoS.Removed
 	numA := infoA.Removed
 
